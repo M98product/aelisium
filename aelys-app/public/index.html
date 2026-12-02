@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Aelys — Prompt in. Live link out.</title>
+<meta name="description" content="Aelys is a desktop AI agent native to Elysium. Type a prompt, get a live link back. Its own wallet pays HYPE gas and APIs within your limits.">
+<meta property="og:title" content="Aelys — Prompt in. Live link out."><meta property="og:description" content="Aelys is a desktop AI agent native to Elysium. Type a prompt, get a live link back. Its own wallet pays HYPE gas and APIs within your limits."><meta property="og:image" content="assets/logo.png">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='112' fill='%230a0a0b'/%3E%3Cpath d='M146 410V236a110 110 0 0 1 220 0v174' fill='none' stroke='%23f2f2f0' stroke-width='34' stroke-linecap='round'/%3E%3Cpath d='M256 214c6 38 16 48 54 54-38 6-48 16-54 54-6-38-16-48-54-54 38-6 48-16 54-54z' fill='%235ef2c8'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<div id="prog"></div><div id="glow"></div><div id="dot"></div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<linearGradient id="lg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#8e9098"/></linearGradient>
+<symbol id="mark" viewBox="0 0 512 512"><path d="M146 410V236a110 110 0 0 1 220 0v174" fill="none" stroke="url(#lg)" stroke-width="40" stroke-linecap="round"/><path d="M256 214c6 38 16 48 54 54-38 6-48 16-54 54-6-38-16-48-54-54 38-6 48-16 54-54z" fill="#5ef2c8"/></symbol>
+</defs></svg>
+<nav>
+  <div class="wrap">
+    <a class="brand" href="index.html" aria-label="Aelys home"><svg><use href="#mark"/></svg>Aelys</a>
+    <div class="links"><a href="index.html" class=on>Product</a><a href="models.html">Model prices</a><a href="playground.html">Playground</a><a href="docs.html">Guide</a><a href="tokenomics.html">$AELYS</a></div>
+    <div class="nr">
+      <div class="ca">CA <b class="caTxt">Soon</b><button type="button" class="caBtn">Copy</button></div>
+      <a class="btn sm ghost" href="/wallet">Wallet</a>
+      <a class="btn sm pri" href="/run">Launch app</a>
+      <button class="menuBtn" id="menuBtn" type="button" aria-label="Menu" aria-expanded="false"><span></span></button>
+    </div>
+  </div>
+</nav>
+<div class="mmenu"><a href="/run">Launch app</a><a href="/wallet">Wallet</a><a href="index.html" class=on>Product</a><a href="models.html">Model prices</a><a href="playground.html">Playground</a><a href="docs.html">Guide</a><a href="tokenomics.html">$AELYS</a><a href="index.html#pricing">Pricing</a><a href="legal.html">Legal</a></div>
+<main id="top">
+<div class="hero">
+  <div class="txt">
+    <h1><span class="ln"><span>Prompt in.</span></span><span class="ln"><span>Live link out.</span></span></h1>
+    <p class="fade" style="animation-delay:.45s">A desktop AI agent born on Elysium. Describe what you want: it plans, writes the code, runs it, deploys it and hands you back a working link. Its own wallet pays HYPE gas and the APIs it needs, inside the limits you set. Blocks every <u>100 ms</u>, so it never waits on the chain.</p>
+    <div class="dl fade" style="animation-delay:.6s">
+      <a class="btn pri" href="/run" id="dlMain">Launch Aelys</a>
+      <a class="btn" href="#pricing">See pricing</a>
+    </div>
+    <div class="note fade" style="animation-delay:.75s">Beta · web app live now · desktop app coming soon</div>
+  </div>
+  <div class="gate">
+    <canvas id="gate" aria-label="A gate of light drawn in dots"></canvas>
+    <div class="start">
+      <small>START IN A MINUTE</small>
+      <dl><dt>Install</dt><dd>nothing, it runs on the web</dd><dt>Prompt</dt><dd>one sentence</dd><dt>Get back</dt><dd>a live link</dd></dl>
+      <a class="btn pri sm" href="/run">Get started</a>
+    </div>
+  </div>
+</div>
+
+<div class="marq" aria-hidden="true"><div id="mq"></div></div>
+<section class="band" id="run">
+  <div class="wrap center">
+    <h2 class="rv">One prompt. One link.</h2>
+    <p class="lead rv">Watch a whole run, start to finish: the agent reads your ask, builds, deploys to Elysium and returns something you can open.</p>
+    <div class="run rv">
+      <div class="app">
+        <div class="side">
+          <b><svg width="18" height="18"><use href="#mark"/></svg>Aelys</b>
+          <div class="on">New run</div><div>Runs</div><div>Wallet</div><div>Memory</div><div>Skills</div><div>Schedules</div><div>Settings</div>
+        </div>
+        <div class="chat">
+          <div class="you"><span id="typed"></span><span class="cur"></span></div>
+          <ul class="steps" id="steps"></ul>
+        </div>
+        <div class="prev">
+          <div class="url" id="url"><span class="dot"></span><span id="urlTxt">waiting for a link…</span></div>
+          <div class="site" id="site"><div class="sk"><div class="b" style="width:40%"></div><div class="hero2"></div><div class="b" style="width:70%"></div><div class="b" style="width:55%"></div><div class="row"><div></div><div></div><div></div></div></div></div>
+        </div>
+      </div>
+    </div>
+    <div class="chips"><span>Desktop app</span><span>Any model</span><span>Terminal</span><span>Elysium native</span><span>HyperCore data</span></div>
+    <div class="stats rv">
+      <div><b><i class="cnt" data-to="100">0</i><small>ms</small></b><span>Elysium block time</span></div>
+      <div><b><i class="cnt" data-to="1">0</i><small>link</small></b><span>per prompt, live on deploy</span></div>
+      <div><b><i class="cnt" data-to="9">0</i><small>ms</small></b><span>cold start of the CLI</span></div>
+      <div><b>MIT</b><span>open source app and agent</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="capabilities">
+  <div class="wrap">
+    <p class="kick rv">Capabilities</p>
+    <h2 class="rv">Everything between<br>the prompt and the link.</h2>
+    <div class="capgrid" id="caps"></div>
+  </div>
+</section>
+
+<section class="band cloud" id="cloud">
+  <div class="wrap split">
+    <div>
+      <p class="kick rv">Aelys Cloud · free, limited seats</p>
+      <h2 class="rv">Close the laptop.<br>The link stays live.</h2>
+      <div class="pts rv">
+        <div><h3>Runs without you</h3><p>Send a run to the cloud from the chat. It works in its own sandbox, and the result is waiting when you open the app again.</p></div>
+        <div><h3>Hosting included</h3><p>Every page or app it builds gets a link on aelys.app that keeps serving after the run ends. Point your own domain at it when you're ready.</p></div>
+        <div><h3>A limited number of seats</h3><p>30 seats while in beta, for accounts with a connected wallet. When they're taken, your first cloud run puts you on the list.</p></div>
+      </div>
+      <div class="dl" style="margin-top:28px"><a class="btn pri" href="#faq">How it works</a><a class="btn" href="#pricing">What you get</a></div>
+    </div>
+    <div class="task rv">
+      <div class="you"><small>You</small>In the cloud: make a live price board for every new Elysium spot pair, refresh each block.</div>
+      <div class="res">
+        <header><b>price-board</b><span>● live</span></header>
+        <p>Board deployed. It reads HyperCore spot books and updates on every block. Open it: <a href="#run">pairs.aelys.app</a></p>
+      </div>
+      <div class="meta"><div><b>1 GB</b>Memory</div><div><b>30 min</b>Build limit</div><div><b>free</b>Cost</div></div>
+    </div>
+  </div>
+  <div class="wrap"><p class="fine">Cloud runs can reach a short list of sites and Elysium RPC. Hosted links are rate limited during the beta.</p></div>
+</section>
+
+<section class="band" id="install">
+  <div class="wrap center">
+    <p class="kick rv">Platforms</p>
+    <h2 class="rv">On the web today.<br>On your desk next.</h2>
+    <p class="lead rv">The web app works now in any browser. The desktop app for macOS, Windows and Linux is in the works.</p>
+    <div class="plats" id="plats"></div>
+    <div class="rv" style="margin-top:28px;display:flex;gap:12px;justify-content:center;flex-wrap:wrap"><a class="btn pri" href="/run">Open the web app</a><a class="btn" href="/wallet">Set up the wallet</a></div>
+  </div>
+</section>
+
+<section class="band" id="faq">
+  <div class="wrap faqg">
+    <div><p class="kick rv">Questions</p><h2 class="rv">Before you<br>open the gate.</h2><a href="docs.html">Read the guide</a></div>
+    <div class="faq rv" id="faqList"></div>
+  </div>
+</section>
+
+<section class="band" id="pricing">
+  <div class="wrap center">
+    <p class="kick rv">Pricing</p>
+    <h2 class="rv">Pay for the runs, not the seat.</h2>
+    <p class="lead rv">Local use is free forever. Hosted models and cloud runs come out of prepaid credit, in USDC or HYPE.</p>
+    <div class="tog" role="group" aria-label="Billing period"><button type="button" aria-pressed="true" data-p="m">Monthly</button><button type="button" aria-pressed="false" data-p="y">Yearly<small>save 20%</small></button></div>
+    <div class="prices" id="prices"></div>
+    <p class="fine">Prices in USD. Holding $AELYS gives a further discount on hosted runs once the token is live.</p>
+  </div>
+</section>
+
+<section class="band" id="token">
+  <div class="wrap">
+    <div class="tok rv">
+      <div>
+        <p class="kick">$AELYS on Elysium</p>
+        <h2>The gate has a key.</h2>
+        <p>$AELYS lives on Elysium. Holders get cheaper hosted runs and early cloud seats. It is separate from the agent's wallet and from your prepaid credit.</p>
+      </div>
+      <div class="ca">CA <b class="caTxt">Soon</b><button type="button" class="caBtn">Copy</button></div>
+    </div>
+  </div>
+</section>
+</main>
+<footer>
+  <div class="wrap">
+    <div class="fg">
+      <div><a class="brand" href="index.html"><svg><use href="#mark"/></svg>Aelys</a><p>Prompt in, live link out. A small team building in the open on Elysium. Questions: support@aelys.app</p></div>
+      <div><h4>Product</h4><ul><li><a href="/run">Launch app</a></li><li><a href="/wallet">Wallet</a></li><li><a href="index.html#pricing">Pricing</a></li><li><a href="models.html">Model prices</a></li><li><a href="index.html#cloud">Cloud</a></li><li><a href="index.html#faq">FAQ</a></li></ul></div>
+      <div><h4>Learn</h4><ul><li><a href="docs.html">Guide</a></li><li><a href="playground.html">Playground</a></li><li><a href="index.html#capabilities">Capabilities</a></li></ul></div>
+      <div><h4>$AELYS</h4><ul><li><a href="tokenomics.html">Tokenomics</a></li><li><a href="https://x.com">X</a></li><li><a href="https://github.com">GitHub</a></li></ul></div>
+      <div><h4>Legal</h4><ul><li><a href="legal.html#terms">Terms</a></li><li><a href="legal.html#privacy">Privacy</a></li><li><a href="legal.html#refunds">Refunds</a></li></ul></div>
+    </div>
+    <div class="copy"><span>© 2026 Aelys</span><span>Built for Elysium · gas paid in HYPE</span></div>
+  </div>
+</footer>
+<div class="toast" id="toast">Copied</div>
+<script src="assets/site.js"></script>
+<script>
+{
+/* OS detection */
+
+/* capabilities */
+const caps = [
+ ['Build','Does the real work','Real files, real commands, a browser beside the chat. It writes the code, runs it and fixes what breaks. Anything that matters, it asks first.','<rect x="18" y="22" width="114" height="84" rx="8"/><path d="M18 40h114"/><circle cx="30" cy="31" r="2.5"/><circle cx="40" cy="31" r="2.5"/><path d="M36 60l14 12-14 12M60 86h26"/><path d="M96 58h22M96 70h14" opacity=".5"/>'],
+ ['Ship','Hands back a link','Pages, dashboards and bots go live on an aelys.app link as soon as the run ends. Bring your own domain when you want.','<circle cx="75" cy="64" r="40"/><ellipse cx="75" cy="64" rx="17" ry="40"/><path d="M35 64h80M41 44h68M41 84h68"/><path d="M104 96l18 18M122 100v14h-14"/>'],
+ ['Onchain','Speaks Elysium','Deploys contracts, launches tokens, reads HyperCore spot books and HIP-3 markets. 100 ms blocks keep the loop tight.','<path d="M30 46l30-16 30 16-30 16z"/><path d="M30 46v32l30 16V62M90 46v32L60 94"/><path d="M78 58l30-16 30 16-30 16zM78 58v32l30 16 30-16V58M108 74v32" opacity=".55"/><path d="M110 22l-8 14h10l-8 14"/>'],
+ ['Memory','Written to disk','Plain text you can open, edit and delete. What it learns about your projects stays in a folder on your machine.','<path d="M44 20h48l20 20v72H44z"/><path d="M92 20v20h20"/><path d="M56 56h44M56 68h44M56 80h30M56 92h38"/>'],
+ ['Delegate','Splits the work','Helpers work side by side on a shared task list. One writes the contract, one builds the front, one tests both.','<circle cx="75" cy="30" r="10"/><circle cx="35" cy="96" r="10"/><circle cx="75" cy="100" r="10"/><circle cx="115" cy="96" r="10"/><path d="M75 40v50M69 39L39 87M81 39l30 48"/><path d="M45 96h20M85 98l20-1" opacity=".5"/>'],
+ ['Chat apps','Answers your phone','Telegram, Discord and Slack, with files and voice notes. Send a prompt from the train, get the link back before your stop.','<rect x="48" y="14" width="54" height="102" rx="10"/><path d="M68 22h14"/><path d="M58 40h30a5 5 0 0 1 5 5v10a5 5 0 0 1-5 5H66l-8 6z"/><path d="M92 70H62a5 5 0 0 0-5 5v10a5 5 0 0 0 5 5h22l8 6z" opacity=".55"/>']
+];
+$('#caps').innerHTML = caps.map((c, i) => `<article class="cap rv"><div class="art"><svg viewBox="0 0 150 130">${c[3]}</svg></div><div class="bd"><div class="tag">#${String(i+1).padStart(2,'0')} ${c[0]}</div><h3>${c[1]}</h3><p>${c[2]}</p></div></article>`).join('') +
+`<article class="cap wide rv"><div class="art"><svg viewBox="0 0 230 170"><rect x="22" y="40" width="160" height="104" rx="14"/><path d="M22 66h160"/><path d="M146 84h46v34h-46a17 17 0 0 1 0-34z"/><circle cx="150" cy="101" r="5"/><path d="M38 90h70M38 104h54M38 118h62" opacity=".5"/><circle cx="182" cy="40" r="26"/><path d="M172 40c4-8 16-8 20 0s-16 8-20 0" /></svg></div><div class="bd"><div class="tag">#07 Wallet</div><h3>Pays for what it needs</h3><p>Its own self-custody wallet on Elysium pays HYPE gas for deploys and pays APIs in USDC over x402, always inside the spending limits you set. The key sits in your OS vault. It is separate from your prepaid credit and from $AELYS.</p><div class="lim"><span>daily cap</span><span>per-run cap</span><span>allowlist</span><span>ask above $</span></div></div></article>`;
+
+/* live run demo */
+const prompt = 'Build a landing page for my Elysium token with a live price chart, then deploy it.';
+const steps = [['plan','Plan: 4 files, 1 chart, 1 deploy','0.4s'],['read','Read HyperCore spot book for the pair','0.1s'],['write','Write index.html, chart.js, style.css','6.2s'],['run','Run local preview, check console: clean','2.0s'],['pay','Wallet: 0.0004 HYPE gas, under cap','0.1s'],['ship','Deploy to aelys.app','1.3s']];
+const T = $('#typed'), S = $('#steps'), U = $('#url'), UT = $('#urlTxt'), SI = $('#site');
+async function loop() {
+  for (;;) {
+    T.textContent = ''; S.innerHTML = ''; U.classList.remove('live'); SI.classList.remove('live'); UT.textContent = 'waiting for a link…';
+    for (const ch of prompt) { T.textContent += ch; await sleep(reduce ? 0 : 28); }
+    await sleep(500);
+    for (const s of steps) {
+      const li = document.createElement('li'); li.innerHTML = `<i>✓</i><span></span><em></em>`;
+      li.children[1].textContent = s[1]; li.children[2].textContent = s[2];
+      S.appendChild(li); await sleep(40); li.classList.add('v'); await sleep(reduce ? 0 : 750);
+    }
+    U.classList.add('live'); SI.classList.add('live'); UT.textContent = 'https://garden.aelys.app';
+    await sleep(5200);
+  }
+}
+let started = false;
+new IntersectionObserver((es, o) => { if (es[0].isIntersecting && !started) { started = true; loop(); o.disconnect(); } }, {threshold: .3}).observe($('.run'));
+
+/* platforms */
+const plats = [
+ ['m','macOS','13 or later, Apple silicon','.dmg','<path d="M16.4 12.6c0-2.4 2-3.5 2-3.6-1.1-1.6-2.8-1.8-3.4-1.8-1.4-.2-2.8.9-3.5.9s-1.8-.8-3-.8C6.9 7.3 5.4 8.2 4.6 9.7c-1.7 2.9-.4 7.3 1.2 9.6.8 1.1 1.7 2.4 2.9 2.4s1.6-.8 3-.8 1.8.8 3 .8 2-1.1 2.8-2.3c.9-1.3 1.2-2.6 1.3-2.6-.1 0-2.4-.9-2.4-4.2zM14.1 5.6c.6-.8 1.1-1.9 1-3-.9 0-2.1.6-2.7 1.4-.6.7-1.1 1.8-1 2.9 1.1.1 2.1-.5 2.7-1.3z"/>'],
+ ['w','Windows','11, x64','.zip','<path d="M3 5.5l7.4-1v7.1H3zm0 13l7.4 1v-7H3zm8.2 1.1L21 21V12.6h-9.8zm0-15.2v7.2H21V3z"/>'],
+ ['l','Linux','x64, glibc 2.31 or later','.tar.gz','<path d="M12 2c-2 0-3.3 1.7-3.3 4.1 0 1.5.4 2.4-.6 4-1.3 2-2.8 4.4-2.6 6.6-1 .5-2 1.2-1.6 2.1.5 1.1 2.7.6 3.5 1.6.7.9 2.6 1.6 4.6 1.6s3.9-.7 4.6-1.6c.8-1 3-.5 3.5-1.6.4-.9-.6-1.6-1.6-2.1.2-2.2-1.3-4.6-2.6-6.6-1-1.6-.6-2.5-.6-4C15.3 3.7 14 2 12 2z"/>']
+];
+$('#plats').innerHTML = plats.map(p => `<div class="plat rv${p[0]===os?' me':''}"><svg viewBox="0 0 24 24">${p[4]}</svg><b>${p[1]}</b><span>${p[2]}</span><span class="btn" aria-disabled="true" style="opacity:.6;cursor:default">Coming soon · ${p[3]}</span></div>`).join('');
+/* faq */
+const faq = [
+ ['Do I need an account?','No. Open the web app and type a prompt. Your runs are saved in your browser, and each one gets its own live link that you can keep updating.'],
+ ['What does "live link" mean?','When a run builds something people can open (a page, a dashboard, a bot panel) it deploys it and returns a URL on aelys.app. Local runs can also hand back a local preview.'],
+ ['Why Elysium?','Elysium is the Hyperliquid L2 with HYPE as gas and direct access to HyperCore. Its 100 ms blocks let an agent deploy, check and fix in one fast loop.'],
+ ['Can it spend my money?','Only from its own wallet, which you fund, and only within the caps and allowlist you set. Anything above your threshold waits for your yes. The key never leaves your OS vault.'],
+ ['Which models can I use?','The web app runs on Groq for speed. More models, and your own keys, arrive with the desktop app.'],
+ ['Where does my data live?','Your list of runs and your encrypted wallet stay in your browser. The pages you publish are stored on our servers so their links stay live.'],
+ ['Are the generated pages safe to open?','Each live page runs in a browser sandbox, cut off from the Aelys app and your wallet. It can run its own scripts but cannot read your keys or storage.'],
+ ['Is there a phone app?','Not yet. Aelys runs on macOS, Windows and Linux. From your phone, talk to it on Telegram, Discord or Slack.']
+];
+$('#faqList').innerHTML = faq.map((f, i) => `<details${i?'':' open'}><summary>${f[0]}</summary><p>${f[1]}</p></details>`).join('');
+
+/* pricing */
+const plans = [
+ {n:'Free',m:0,y:0,u:'forever',why:'Bring your own keys.',f:['Local agent, unlimited runs','30 hosted runs once you sign in','3 live links on aelys.app','Plain-text memory on disk','Community support'],cta:'Start free',me:0},
+ {n:'Pro',m:20,y:16,u:'per month',why:'Cheaper hosted models, more links and faster limits.',f:['Everything in Free','Markup on hosted models cut from 20% to 8%','25 live links, custom domains','3× requests a minute','Paid from credit, no card needed'],cta:'Get Pro',me:1,tag:'popular'},
+ {n:'Team',m:17,y:14,u:'per seat, 2 to 10',why:'One credit pool and one wallet policy for the team.',f:['Everything in Pro','Shared credit pool','Shared wallet caps and allowlist','Per-member daily limits','Activity log of every run'],cta:'Get Team',me:0}
+];
+let per = 'm';
+const drawPrices = () => { $('#prices').innerHTML = plans.map(p => `<div class="pc${p.me?' me':''}"><h3>${p.n}${p.tag?`<small>${p.tag}</small>`:''}</h3><div class="amt"><sup>$</sup>${p[per]}<small>${p.u}</small></div><div class="saved">${per==='y'&&p.m?`$${(p.m-p[per])*12} saved a year`:''}</div><p class="why">${p.why}</p><ul>${p.f.map(x=>`<li>${x}</li>`).join('')}</ul><a class="btn${p.me?' pri':''}" href="/run">${p.cta}</a></div>`).join(''); };
+$$('.tog button').forEach(b => b.addEventListener('click', () => { per = b.dataset.p; $$('.tog button').forEach(x => x.setAttribute('aria-pressed', x === b)); drawPrices(); }));
+drawPrices();
+/* marquee */
+const words = ['Deploy contracts','Read HyperCore','Ship pages','Launch tokens','Pay HYPE gas','Watch HIP-3 markets','Build dashboards','Answer on Telegram','100 ms blocks','Prompt in, live link out'];
+const mqH = words.map(w => `<span>${w}</span>`).join('');
+$('#mq').innerHTML = mqH + mqH;
+/* stagger reveals inside grids */
+['#caps','#plats','#prices','.stats','.pts'].forEach(sel => { const box = $(sel); if (box) [...box.children].forEach((c, i) => { c.style.setProperty('--d', (i * .08) + 's'); if (!c.classList.contains('rv')) { c.classList.add('rv'); io.observe(c); } }); });
+const obsPrices = new MutationObserver(() => $$('#prices .pc').forEach((c, i) => { c.classList.add('rv','in'); }));
+obsPrices.observe($('#prices'), {childList: true});
+
+/* svg stroke lengths for draw-in */
+$$('.cap .art svg *').forEach(el => { try { const l = el.getTotalLength ? Math.ceil(el.getTotalLength()) : 400; el.style.setProperty('--len', l || 400); } catch (e) {} });
+tilt('.cap');
+/* hero gate: halftone canvas */
+const cv = $('#gate'), cx = cv.getContext('2d');
+let W = 0, H = 0, dpr = 1, stars = [], shoots = [], sparks = [], ox = 0, oy = 0, intro = 0;
+const size = () => {
+  dpr = Math.min(devicePixelRatio || 1, 2); W = cv.clientWidth; H = cv.clientHeight;
+  cv.width = W * dpr; cv.height = H * dpr; cx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  stars = Array.from({length: 14}, () => ({x: Math.random() * W, y: Math.random() * H * .6, s: 2 + Math.random() * 5, p: Math.random() * 6}));
+};
+const ro = new ResizeObserver(size); ro.observe(cv);
+const star = (x, y, r, a) => { cx.globalAlpha = a; cx.beginPath(); cx.moveTo(x, y - r); cx.quadraticCurveTo(x, y, x + r, y); cx.quadraticCurveTo(x, y, x, y + r); cx.quadraticCurveTo(x, y, x - r, y); cx.quadraticCurveTo(x, y, x, y - r); cx.fill(); };
+const draw = t => {
+  t /= 1000; cx.clearRect(0, 0, W, H);
+  intro = Math.min(1, intro + .012);
+  const r0 = cv.getBoundingClientRect(), tx = fine ? ((px - r0.left) / Math.max(1, r0.width) - .5) : 0, ty = fine ? ((py - r0.top) / Math.max(1, r0.height) - .5) : 0;
+  ox += (tx * 26 - ox) * .05; oy += (ty * 16 - oy) * .05;
+  const ease = 1 - Math.pow(1 - intro, 3);
+  const g = 8, mx = W * .52 + ox, base = H * .82, half = Math.min(W * .26, H * .3), top = base - Math.min(H * .62, half * 2.6), thick = Math.max(14, half * .16);
+  const cy0 = top + half;
+  for (let y = g / 2; y < H; y += g) for (let x = g / 2; x < W; x += g) {
+    let v = 0;
+    const dx = x - mx;
+    if (y <= base) {
+      let d;
+      if (y < cy0) d = Math.abs(Math.hypot(dx, y - cy0) - half); else d = Math.abs(Math.abs(dx) - half);
+      v += Math.exp(-(d * d) / (thick * thick));
+      const inside = (y >= cy0 ? Math.abs(dx) < half : Math.hypot(dx, y - cy0) < half);
+      if (inside) {
+        const r = Math.hypot(dx / half, (y - base) / (base - top));
+        v += Math.max(0, 1 - r) * (.75 + .25 * Math.sin(y * .06 - t * 2.4 + dx * .02));
+      }
+      v += .05 * Math.max(0, Math.sin(x * .013 + y * .011 + t * .6));
+    } else {
+      const k = (y - base) / (H - base);
+      const ref = Math.max(0, 1 - Math.abs(dx) / (half * (1 + k * 2.2)));
+      v = ref * (1 - k) * .55 * (.7 + .3 * Math.sin(y * .5 - t * 3)) + (Math.abs(dx) % 40 < 3 ? .12 * (1 - k) : 0);
+    }
+    v *= Math.max(0, Math.min(1, ease * 1.6 - (H - y) / H * .6 * (1 - ease)));
+    { const wave = (t * 140) % (H * 1.6); const dd = Math.abs((base - y) - wave); if (y <= base && dd < 30) v += (1 - dd / 30) * .35 * Math.max(0, 1 - Math.abs(dx) / (half * 1.3)); }
+    if (v < .04) continue;
+    v = Math.min(v, 1.2);
+    const rad = Math.min(g * .48, v * g * .42);
+    cx.globalAlpha = Math.min(1, .25 + v * .75);
+    cx.fillStyle = v > .9 ? '#ffffff' : v > .5 ? '#cfd1d6' : (dx * dx < half * half * .5 && y <= base ? '#3f8f7a' : '#6c6e76');
+    cx.beginPath(); cx.arc(x, y, rad, 0, 6.283); cx.fill();
+  }
+  /* rising sparks inside the gate */
+  if (Math.random() < .25 && sparks.length < 60) sparks.push({x: mx + (Math.random() - .5) * half * 1.6, y: base, v: .4 + Math.random() * 1.2, l: 1});
+  cx.fillStyle = '#ffffff';
+  sparks = sparks.filter(p => { p.y -= p.v; p.x += Math.sin(p.y * .05) * .3; p.l -= .006; cx.globalAlpha = Math.max(0, p.l) * .9; cx.beginPath(); cx.arc(p.x, p.y, 1.3, 0, 6.283); cx.fill(); return p.l > 0 && p.y > top; });
+  /* shooting stars */
+  if (Math.random() < .008 && shoots.length < 2) shoots.push({x: Math.random() * W * .8 + W * .2, y: Math.random() * H * .3, vx: -(6 + Math.random() * 5), vy: 2.5 + Math.random() * 2, l: 1});
+  shoots = shoots.filter(s => { s.x += s.vx; s.y += s.vy; s.l -= .02; const gr = cx.createLinearGradient(s.x, s.y, s.x - s.vx * 12, s.y - s.vy * 12); gr.addColorStop(0, 'rgba(234,255,248,' + s.l + ')'); gr.addColorStop(1, 'rgba(94,242,200,0)'); cx.globalAlpha = 1; cx.strokeStyle = gr; cx.lineWidth = 1.6; cx.beginPath(); cx.moveTo(s.x, s.y); cx.lineTo(s.x - s.vx * 12, s.y - s.vy * 12); cx.stroke(); return s.l > 0; });
+  cx.fillStyle = '#eafff8';
+  cx.save(); cx.translate(mx, cy0 + half * .15); cx.rotate(Math.sin(t * .7) * .15); cx.translate(-mx, -(cy0 + half * .15));
+  cx.shadowColor = '#5ef2c8'; cx.shadowBlur = 30;
+  star(mx, cy0 + half * .15, half * .22 * (1 + .06 * Math.sin(t * 2)) * ease, 1);
+  cx.restore(); cx.shadowBlur = 0;
+  cx.globalAlpha = 1;
+  for (const s of stars) { cx.fillStyle = '#eafff8'; star(s.x - ox * .4, s.y - oy * .4, s.s, (.3 + .5 * Math.abs(Math.sin(t * .8 + s.p))) * ease); }
+  cx.globalAlpha = 1;
+  if (!reduce) requestAnimationFrame(draw);
+};
+requestAnimationFrame(draw);
+}
+</script>
+</body>
+</html>
