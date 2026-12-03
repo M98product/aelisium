@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Guide — Aelysium</title>
+<meta name="description" content="Install Aelysium, add a model, set wallet limits and ship your first live link on Elysium.">
+<meta property="og:title" content="Guide — Aelysium"><meta property="og:description" content="Install Aelysium, add a model, set wallet limits and ship your first live link on Elysium."><meta property="og:image" content="/assets/og.png"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="/assets/og.png">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='112' fill='%230a0a0b'/%3E%3Cpath d='M146 410V236a110 110 0 0 1 220 0v174' fill='none' stroke='%23f2f2f0' stroke-width='34' stroke-linecap='round'/%3E%3Cpath d='M256 214c6 38 16 48 54 54-38 6-48 16-54 54-6-38-16-48-54-54 38-6 48-16 54-54z' fill='%235ef2c8'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<div id="prog"></div><div id="glow"></div><div id="dot"></div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<linearGradient id="lg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#8e9098"/></linearGradient>
+<symbol id="mark" viewBox="0 0 512 512"><path d="M146 410V236a110 110 0 0 1 220 0v174" fill="none" stroke="url(#lg)" stroke-width="40" stroke-linecap="round"/><path d="M256 214c6 38 16 48 54 54-38 6-48 16-54 54-6-38-16-48-54-54 38-6 48-16 54-54z" fill="#5ef2c8"/></symbol>
+</defs></svg>
+<nav>
+  <div class="wrap">
+    <a class="brand" href="index.html" aria-label="Aelysium home"><svg><use href="#mark"/></svg>Aelysium</a>
+    <div class="links"><a href="index.html">Product</a><a href="models.html">Model prices</a><a href="playground.html">Playground</a><a href="docs.html" class=on>Guide</a><a href="tokenomics.html">$AELYSIUM</a></div>
+    <div class="nr">
+      <div class="ca">CA <b class="caTxt">Soon</b><button type="button" class="caBtn">Copy</button></div>
+      <a class="btn sm ghost" href="/wallet">Wallet</a>
+      <a class="btn sm pri" href="/run">Launch app</a>
+      <button class="menuBtn" id="menuBtn" type="button" aria-label="Menu" aria-expanded="false"><span></span></button>
+    </div>
+  </div>
+</nav>
+<div class="mmenu"><a href="/run">Launch app</a><a href="/wallet">Wallet</a><a href="index.html">Product</a><a href="models.html">Model prices</a><a href="playground.html">Playground</a><a href="docs.html" class=on>Guide</a><a href="tokenomics.html">$AELYSIUM</a><a href="index.html#pricing">Pricing</a><a href="legal.html">Legal</a></div>
+<header class="phead"><canvas class="sky" aria-hidden="true"></canvas><div class="wrap">
+<div class="crumbs"><a href="index.html">Aelysium</a> / Guide</div>
+<h1><span class="ln"><span>From install</span></span><span class="ln"><span>to first link.</span></span></h1>
+<p class="lead fade">Everything you need to run Aelysium: install it, give it a model, set its wallet limits and ship your first page on Elysium.</p></div></header>
+<main>
+<section class="band" style="border:0">
+<div class="wrap docs">
+  <aside class="toc" id="toc"><b>On this page</b>
+    <a href="#install">Install</a><a href="#first">First run</a><a href="#links">Live links</a><a href="#elysium">Elysium</a><a href="#wallet">Wallet & limits</a><a href="#models">Models</a><a href="#memory">Memory</a><a href="#chat">Chat apps</a><a href="#cli">CLI reference</a><a href="#trouble">Troubleshooting</a>
+  </aside>
+  <article class="doc">
+    <section id="install"><h2 class="rv">Install</h2>
+      <p class="rv"><b>Today:</b> nothing to install. Open <a href="/run" style="color:var(--mint)">the web app</a>, type a prompt, get a live link. Set up your HYPE wallet on <a href="/wallet" style="color:var(--mint)">the wallet page</a>.</p><p class="rv"><b>Coming soon:</b> the desktop app and the <code>aelysium</code> command line tool, installed with one command:</p>
+      <div class="code rv"><header><span>macOS · Linux</span><button class="btn sm" type="button" data-copy="#c1">Copy</button></header><pre><code id="c1">curl -fsSL https://aelysium.app/install.sh | sh</code></pre></div>
+      <div class="code rv"><header><span>Windows · PowerShell</span><button class="btn sm" type="button" data-copy="#c2">Copy</button></header><pre><code id="c2">irm https://aelysium.app/install.ps1 | iex</code></pre></div>
+      
+    </section>
+    <section id="first"><h2 class="rv">First run</h2>
+      <ol class="rv"><li>Open Aelysium. No account is needed to work locally.</li><li>Add a model: paste an API key, point it at Ollama, or sign in to use hosted models.</li><li>Pick a folder for it to work in. It can't see anything outside that folder.</li><li>Type what you want. It shows a plan before it writes anything.</li></ol>
+      <div class="code rv"><header><span>terminal</span><button class="btn sm" type="button" data-copy="#c3">Copy</button></header><pre><code id="c3"><span class="k">aelysium</span> <span class="s">"make a one-page site for my HYPE staking calculator"</span></code></pre></div>
+      <div class="call rv"><b>It asks before anything that matters:</b> spending, deleting files, sending messages and deploying all wait for your yes unless you allow them in settings.</div>
+    </section>
+    <section id="links"><h2 class="rv">Live links</h2>
+      <p class="rv">When a run builds something people can open, Aelysium deploys it and hands back a link on <code>aelysium.app</code>. Pages, dashboards, API endpoints and bot status pages all work this way.</p>
+      <ul class="rv"><li><b>Free:</b> 3 live links. <b>Pro:</b> 25, plus custom domains.</li><li>Each new run on the same project updates the same link.</li><li>Run <code>aelysium links</code> to list, pause or delete them.</li></ul>
+    </section>
+    <section id="elysium"><h2 class="rv">Elysium</h2>
+      <p class="rv">Elysium is the Hyperliquid L2: HYPE pays the gas, blocks land about every 100 ms, and apps can read HyperCore spot books and HIP-3 markets directly. Aelysium ships with an Elysium skill that knows how to deploy contracts, launch tokens and read market data.</p>
+      <div class="code rv"><header><span>aelysium.toml</span><button class="btn sm" type="button" data-copy="#c4">Copy</button></header><pre><code id="c4"><span class="c"># Elysium settings</span>
+[elysium]
+rpc     = <span class="s">"https://your-elysium-rpc"</span>
+network = <span class="s">"mainnet"</span>   <span class="c"># or "testnet"</span>
+confirm = <span class="s">"deploys"</span>   <span class="c"># ask before each deploy</span></code></pre></div>
+      <div class="call rv"><b>Start on testnet.</b> Set <code>network = "testnet"</code> while you try things. Switch to mainnet once you're happy with the result.</div>
+    </section>
+    <section id="wallet"><h2 class="rv">Wallet & limits</h2>
+      <p class="rv">Aelysium has its own self-custody wallet. It pays HYPE gas for deploys and pays APIs in USDC over x402. You fund it; it never touches your other wallets. The key is stored in your OS vault (Keychain, Credential Manager or Secret Service).</p>
+      <div class="code rv"><header><span>aelysium.toml</span><button class="btn sm" type="button" data-copy="#c5">Copy</button></header><pre><code id="c5">[wallet]
+daily_cap    = <span class="s">"10 USDC"</span>
+per_run_cap  = <span class="s">"2 USDC"</span>
+ask_above    = <span class="s">"0.50 USDC"</span>
+allow        = [<span class="s">"api.openai.com"</span>, <span class="s">"elysium"</span>]</code></pre></div>
+      <ul class="rv"><li><b>daily_cap</b>: the most it can spend in a day.</li><li><b>per_run_cap</b>: the most one run can spend.</li><li><b>ask_above</b>: any single payment above this waits for you.</li><li><b>allow</b>: the only places it can pay.</li></ul>
+    </section>
+    <section id="models"><h2 class="rv">Models</h2>
+      <p class="rv">Use any OpenAI-compatible endpoint, Anthropic, or local models through Ollama or llama.cpp. Hosted models are paid from prepaid credit; see <a href="models.html" style="color:var(--mint)">Model prices</a>.</p>
+      <div class="code rv"><header><span>terminal</span><button class="btn sm" type="button" data-copy="#c6">Copy</button></header><pre><code id="c6"><span class="k">aelysium</span> model add ollama --name qwen3-coder
+<span class="k">aelysium</span> model use qwen3-coder</code></pre></div>
+    </section>
+    <section id="memory"><h2 class="rv">Memory</h2>
+      <p class="rv">Memory is plain text in the Aelysium folder: one file per project plus a short profile. Open it, edit it, delete it. Nothing is hidden.</p>
+      <table class="rv"><tbody><tr><td>macOS</td><td>~/Library/Application Support/Aelysium</td></tr><tr><td>Windows</td><td>%LOCALAPPDATA%\Aelysium</td></tr><tr><td>Linux</td><td>~/.local/share/aelysium</td></tr></tbody></table>
+    </section>
+    <section id="chat"><h2 class="rv">Chat apps</h2>
+      <p class="rv">Connect Telegram, Discord or Slack in Settings → Chat apps. Send a prompt from your phone and the link comes back in the same thread. Files and voice notes work too. The app has to be running on your computer, or send the run to Aelysium Cloud.</p>
+    </section>
+    <section id="cli"><h2 class="rv">CLI reference</h2>
+      <table class="rv"><tbody>
+        <tr><td>aelysium "…"</td><td>Start a run with a prompt</td></tr>
+        <tr><td>aelysium --cloud "…"</td><td>Send the run to Aelysium Cloud</td></tr>
+        <tr><td>aelysium links</td><td>List, pause or delete live links</td></tr>
+        <tr><td>aelysium wallet</td><td>Balance, caps and recent payments</td></tr>
+        <tr><td>aelysium model use &lt;name&gt;</td><td>Switch the default model</td></tr>
+        <tr><td>aelysium memory open</td><td>Open the memory folder</td></tr>
+        <tr><td>aelysium update</td><td>Update the app and CLI</td></tr>
+      </tbody></table>
+    </section>
+    <section id="trouble"><h2 class="rv">Troubleshooting</h2>
+      <h3 class="rv">The deploy waits forever</h3><p class="rv">It is waiting for your yes. Check the app or your chat app, or allow deploys in settings.</p>
+      <h3 class="rv">“Payment above cap”</h3><p class="rv">The run needed more than your per-run cap. Raise it in <code>aelysium.toml</code> or approve that one payment.</p>
+      <h3 class="rv">The link shows an old version</h3><p class="rv">Links cache for up to 30 seconds. Reload, or run <code>aelysium links --purge</code>.</p>
+      <p class="rv">Still stuck? Write to support@aelysium.app.</p>
+    </section>
+  </article>
+</div>
+</section>
+</main>
+<footer>
+  <div class="wrap">
+    <div class="fg">
+      <div><a class="brand" href="index.html"><svg><use href="#mark"/></svg>Aelysium</a><p>Prompt in, live link out. A small team building in the open on Elysium. Questions: support@aelysium.app</p></div>
+      <div><h4>Product</h4><ul><li><a href="/run">Launch app</a></li><li><a href="/wallet">Wallet</a></li><li><a href="index.html#pricing">Pricing</a></li><li><a href="models.html">Model prices</a></li><li><a href="index.html#cloud">Cloud</a></li><li><a href="index.html#faq">FAQ</a></li></ul></div>
+      <div><h4>Learn</h4><ul><li><a href="docs.html">Guide</a></li><li><a href="playground.html">Playground</a></li><li><a href="index.html#capabilities">Capabilities</a></li></ul></div>
+      <div><h4>$AELYSIUM</h4><ul><li><a href="tokenomics.html">Tokenomics</a></li><li><a href="https://x.com">X</a></li><li><a href="https://github.com">GitHub</a></li></ul></div>
+      <div><h4>Legal</h4><ul><li><a href="legal.html#terms">Terms</a></li><li><a href="legal.html#privacy">Privacy</a></li><li><a href="legal.html#refunds">Refunds</a></li></ul></div>
+    </div>
+    <div class="copy"><span>© 2026 Aelysium</span><span>Built for Elysium · gas paid in HYPE</span></div>
+  </div>
+</footer>
+<div class="toast" id="toast">Copied</div>
+<script src="assets/site.js"></script>
+<script>
+{
+
+/* scrollspy */
+const secs = $$('.doc section'), tl = $$('#toc a');
+const spy = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { tl.forEach(a => a.classList.toggle('on', a.getAttribute('href') === '#' + e.target.id)); const on = $('#toc a.on'); if (on && innerWidth < 860) on.scrollIntoView({block: 'nearest', inline: 'center', behavior: 'smooth'}); } }), {rootMargin: '-30% 0px -60% 0px'});
+secs.forEach(s => spy.observe(s));
+
+}
+</script>
+</body>
+</html>

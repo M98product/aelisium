@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>$AELYSIUM — Aelysium</title>
+<meta name="description" content="The $AELYSIUM token on Elysium: supply, allocation, holder perks and the buyback and burn.">
+<meta property="og:title" content="$AELYSIUM — Aelysium"><meta property="og:description" content="The $AELYSIUM token on Elysium: supply, allocation, holder perks and the buyback and burn."><meta property="og:image" content="/assets/og.png"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="/assets/og.png">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='112' fill='%230a0a0b'/%3E%3Cpath d='M146 410V236a110 110 0 0 1 220 0v174' fill='none' stroke='%23f2f2f0' stroke-width='34' stroke-linecap='round'/%3E%3Cpath d='M256 214c6 38 16 48 54 54-38 6-48 16-54 54-6-38-16-48-54-54 38-6 48-16 54-54z' fill='%235ef2c8'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<div id="prog"></div><div id="glow"></div><div id="dot"></div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<linearGradient id="lg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#8e9098"/></linearGradient>
+<symbol id="mark" viewBox="0 0 512 512"><path d="M146 410V236a110 110 0 0 1 220 0v174" fill="none" stroke="url(#lg)" stroke-width="40" stroke-linecap="round"/><path d="M256 214c6 38 16 48 54 54-38 6-48 16-54 54-6-38-16-48-54-54 38-6 48-16 54-54z" fill="#5ef2c8"/></symbol>
+</defs></svg>
+<nav>
+  <div class="wrap">
+    <a class="brand" href="index.html" aria-label="Aelysium home"><svg><use href="#mark"/></svg>Aelysium</a>
+    <div class="links"><a href="index.html">Product</a><a href="models.html">Model prices</a><a href="playground.html">Playground</a><a href="docs.html">Guide</a><a href="tokenomics.html" class=on>$AELYSIUM</a></div>
+    <div class="nr">
+      <div class="ca">CA <b class="caTxt">Soon</b><button type="button" class="caBtn">Copy</button></div>
+      <a class="btn sm ghost" href="/wallet">Wallet</a>
+      <a class="btn sm pri" href="/run">Launch app</a>
+      <button class="menuBtn" id="menuBtn" type="button" aria-label="Menu" aria-expanded="false"><span></span></button>
+    </div>
+  </div>
+</nav>
+<div class="mmenu"><a href="/run">Launch app</a><a href="/wallet">Wallet</a><a href="index.html">Product</a><a href="models.html">Model prices</a><a href="playground.html">Playground</a><a href="docs.html">Guide</a><a href="tokenomics.html" class=on>$AELYSIUM</a><a href="index.html#pricing">Pricing</a><a href="legal.html">Legal</a></div>
+<header class="phead"><canvas class="sky" aria-hidden="true"></canvas><div class="wrap">
+<div class="crumbs"><a href="index.html">Aelysium</a> / $AELYSIUM</div>
+<h1><span class="ln"><span>The gate</span></span><span class="ln"><span>has a key.</span></span></h1>
+<p class="lead fade">$AELYSIUM is the token of Aelysium on Elysium. Holders pay less for hosted runs, get first access to cloud seats, and a share of run fees buys back and burns supply.</p></div></header>
+<main>
+<section class="band" style="border:0">
+  <div class="wrap">
+    <p class="kick rv">Contract</p>
+    <div class="cabox rv"><code class="caFull">Not deployed yet</code><button class="btn sm pri caBtn" type="button">Copy CA</button></div>
+    <div class="facts rv">
+      <div><b><i class="cnt" data-to="1000000000">0</i></b><span>total supply</span></div>
+      <div><b>Elysium</b><span>chain · HYPE gas</span></div>
+      <div><b><i class="cnt" data-to="25">0</i>%</b><span>of run fees to buyback & burn</span></div>
+      <div><b><i class="cnt" data-to="0">0</i>%</b><span>buy / sell tax</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap tkgrid">
+    <div class="donut rv" id="donut"><svg viewBox="0 0 240 240" id="dsvg"></svg><div class="mid"><b id="dv">1B</b><span id="dl">$AELYSIUM supply</span></div></div>
+    <div>
+      <p class="kick rv">Allocation</p>
+      <h2 class="rv">Where the supply goes.</h2>
+      <div class="legend rv" id="leg" style="margin-top:28px"></div>
+      <p class="fine">Proposed split. Final numbers are published with the contract.</p>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <p class="kick rv">Utility</p>
+    <h2 class="rv">What holding it does.</h2>
+    <div class="util" id="util"></div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <p class="kick rv">Buyback & burn</p>
+    <h2 class="rv">Every run feeds the burn.</h2>
+    <div class="flow rv"><span class="pulse"></span>
+      <div><i>01</i><b>Hosted run</b><p>You pay for hosted models and cloud runs from credit.</p></div>
+      <div><i>02</i><b>Fee split</b><p>25% of our markup is set aside each day.</p></div>
+      <div><i>03</i><b>Buyback</b><p>It buys $AELYSIUM on Elysium, in small orders.</p></div>
+      <div><i>04</i><b>Burn</b><p>Bought tokens are sent to the dead address, onchain.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap split" style="align-items:start">
+    <div><p class="kick rv">Roadmap</p><h2 class="rv">What comes next.</h2><p class="lead rv" style="margin-top:18px">Dates move when the work needs it. Each step is announced on X first.</p></div>
+    <div class="road rv">
+      <div class="done"><small>Done</small><b>Site and beta app</b><p>Desktop app on macOS, Windows and Linux. Local runs free.</p></div>
+      <div class="now"><small>Now</small><b>$AELYSIUM launch on Elysium</b><p>Contract, liquidity and the CA everywhere on this site.</p></div>
+      <div><small>Next</small><b>Holder perks</b><p>Lower markup on hosted runs and first access to cloud seats.</p></div>
+      <div><small>Then</small><b>Daily buyback & burn</b><p>25% of run fees, burned onchain, with a public log.</p></div>
+      <div><small>Later</small><b>Agent marketplace</b><p>Share skills and workflows; creators paid in $AELYSIUM.</p></div>
+    </div>
+  </div>
+</section>
+</main>
+<footer>
+  <div class="wrap">
+    <div class="fg">
+      <div><a class="brand" href="index.html"><svg><use href="#mark"/></svg>Aelysium</a><p>Prompt in, live link out. A small team building in the open on Elysium. Questions: support@aelysium.app</p></div>
+      <div><h4>Product</h4><ul><li><a href="/run">Launch app</a></li><li><a href="/wallet">Wallet</a></li><li><a href="index.html#pricing">Pricing</a></li><li><a href="models.html">Model prices</a></li><li><a href="index.html#cloud">Cloud</a></li><li><a href="index.html#faq">FAQ</a></li></ul></div>
+      <div><h4>Learn</h4><ul><li><a href="docs.html">Guide</a></li><li><a href="playground.html">Playground</a></li><li><a href="index.html#capabilities">Capabilities</a></li></ul></div>
+      <div><h4>$AELYSIUM</h4><ul><li><a href="tokenomics.html">Tokenomics</a></li><li><a href="https://x.com">X</a></li><li><a href="https://github.com">GitHub</a></li></ul></div>
+      <div><h4>Legal</h4><ul><li><a href="legal.html#terms">Terms</a></li><li><a href="legal.html#privacy">Privacy</a></li><li><a href="legal.html#refunds">Refunds</a></li></ul></div>
+    </div>
+    <div class="copy"><span>© 2026 Aelysium</span><span>Built for Elysium · gas paid in HYPE</span></div>
+  </div>
+</footer>
+<div class="toast" id="toast">Copied</div>
+<script src="assets/site.js"></script>
+<script>
+{
+
+const alloc = [
+ ['Public launch', 'Fair launch on Elysium', 70, '#f2f2f0'],
+ ['Liquidity', 'Paired with HYPE, locked', 15, '#5ef2c8'],
+ ['Ecosystem', 'Rewards, creators, partners', 8, '#9d9da4'],
+ ['Team', '12-month linear vesting', 5, '#5a5a62'],
+ ['Treasury', 'Ops and listings', 2, '#36363c']
+];
+const C = 2 * Math.PI * 90;
+let acc = 0;
+$('#dsvg').innerHTML = alloc.map((a, i) => { const seg = C * a[2] / 100, off = -C * acc / 100; acc += a[2];
+  return `<circle cx="120" cy="120" r="90" stroke="${a[3]}" stroke-dasharray="0 ${C}" data-len="${seg - 2}" stroke-dashoffset="${off}" data-i="${i}"/>`; }).join('');
+$('#leg').innerHTML = alloc.map((a, i) => `<button type="button" data-i="${i}"><i style="background:${a[3]}"></i><span><b>${esc(a[0])}</b><small>${esc(a[1])}</small></span><em>${a[2]}%</em></button>`).join('');
+const hl = i => { $('#donut').classList.toggle('has', i != null); $$('#dsvg circle').forEach(c => c.classList.toggle('hl', +c.dataset.i === i)); $$('#leg button').forEach(b => b.classList.toggle('hl', +b.dataset.i === i));
+  if (i == null) { $('#dv').textContent = '1B'; $('#dl').textContent = '$AELYSIUM supply'; } else { $('#dv').textContent = alloc[i][2] + '%'; $('#dl').textContent = alloc[i][0] + ' · ' + (alloc[i][2] * 10).toLocaleString('en-US') + 'M'; } };
+$$('#dsvg circle, #leg button').forEach(el => { el.addEventListener('pointerenter', () => hl(+el.dataset.i)); el.addEventListener('pointerleave', () => hl(null)); el.addEventListener('focus', () => hl(+el.dataset.i)); el.addEventListener('blur', () => hl(null)); });
+new IntersectionObserver((es, o) => { if (!es[0].isIntersecting) return; o.disconnect();
+  $$('#dsvg circle').forEach((c, i) => setTimeout(() => c.setAttribute('stroke-dasharray', `${c.dataset.len} ${C}`), reduce ? 0 : i * 180)); }, {threshold: .4}).observe($('#donut'));
+const util = [
+ ['Cheaper runs', 'Holders pay a lower markup on hosted models, on top of Pro.', '<path d="M30 100l30-30 20 20 40-46"/><path d="M100 44h20v20"/><circle cx="30" cy="100" r="4"/>'],
+ ['First seats', 'Cloud seats open to holders first when new ones are added.', '<rect x="30" y="50" width="90" height="50" rx="10"/><path d="M50 50V40a25 25 0 0 1 50 0v10"/><circle cx="75" cy="75" r="7"/>'],
+ ['Burn from use', 'Each hosted run sends a slice of its fee to buyback and burn.', '<path d="M75 20c20 25 30 40 30 58a30 30 0 0 1-60 0c0-12 6-22 14-30 0 12 6 18 12 18 0-18 2-30 4-46z"/>']
+];
+$('#util').innerHTML = util.map(u => `<article class="cap rv"><div class="art draw"><svg viewBox="0 0 150 130">${u[2]}</svg></div><div class="bd"><h3>${u[0]}</h3><p>${u[1]}</p></div></article>`).join('');
+stagger('#util'); tilt('#util .cap');
+/* the generic draw rule triggers on .draw.in; reveal the art when its card appears */
+const dio = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); dio.unobserve(e.target); } }), {threshold: .3});
+$$('.draw').forEach(d => dio.observe(d));
+
+}
+</script>
+</body>
+</html>
